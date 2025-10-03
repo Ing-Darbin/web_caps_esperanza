@@ -7,17 +7,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    # --- INICIO DE LA CORRECCIÓN ---
+    # Añadimos esta sección para dar permisos de escritura a la Action
+    permissions:
+      contents: write
+    # --- FIN DE LA CORRECCIÓN ---
+
     steps:
       - uses: actions/checkout@v3
-      
+
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-      
+
       - run: flutter pub get
-      
+
       - run: flutter build web --release --base-href /web_caps_esperanza/
-      
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
